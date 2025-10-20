@@ -1,0 +1,18 @@
+Issue ID,Issue Type,Summary,Description,Priority,Labels,Parent ID
+E1,Epic,[EPIC-1] Core Analysis Engine,"Core static/dynamic analysis services for code quality, security, and hallucination detection.",Highest,sentinellayer-mvp,
+E2,Epic,[EPIC-2] VS Code Extension & HUD,"VS Code extension, live HUD, and developer UX.",High,sentinellayer-mvp,
+E3,Epic,[EPIC-3] User Authentication & Onboarding,Authentication & onboarding flows.,High,sentinellayer-mvp,
+E4,Epic,[EPIC-4] Backend Infrastructure & Deployment,"Infra-as-code, CI/CD, and deployments.",High,sentinellayer-mvp,
+S1,Story,SL-1: Cyclomatic complexity analysis,"As a developer, I want the system to perform cyclomatic complexity analysis on a code snippet... Acceptance: GIVEN valid Python function, WHEN analyzed, THEN return integer score.",High,quality-metrics,E1
+S2,Story,SL-2: Duplicate code detection,"As a developer, I want the system to detect duplicated code blocks within a repo... Acceptance: GIVEN similar functions, WHEN analyzed, THEN flagged as duplicates.",High,duplication,E1
+S3,Story,SL-3: SQL injection SAST rule,"As a security analyst, I want to scan for SQL injection vulnerabilities... Acceptance: GIVEN Go SQL concat, WHEN scan runs, THEN Critical vuln reported.",Highest,security,E1
+S4,Story,SL-4: Detect resource hallucinations,"As a developer, I want to detect 'Resource Hallucinations'... Acceptance: GIVEN non-existent import, WHEN scan runs, THEN flagged error.",High,hallucination,E1
+S5,Story,SL-5: Perplexity scoring,"As a developer, I want perplexity scores to gauge AI confidence... Acceptance: GIVEN code block, WHEN analyzed, THEN return score 0–100.",Medium,confidence,E1
+S6,Story,SL-6: Publish VS Code extension,"As a developer, I want to install SentinelLayer from Marketplace... Acceptance: GIVEN search/install, WHEN click install, THEN extension activates.",High,dx,E2
+S7,Story,SL-7: Auto-analysis on debounce,"As a developer, I want auto-analysis when idle... Acceptance: GIVEN stop typing 500ms, WHEN idle, THEN function analyzed.",High,ux,E2
+S8,Story,SL-8: HUD metrics panel,"As a developer, I want six core metrics displayed in HUD... Acceptance: GIVEN WebSocket update, WHEN HUD open, THEN metrics update in <200ms.",Medium,hud,E2
+S9,Story,SL-9: Click-to-highlight vulnerabilities,"As a developer, I want to click vulnerability in HUD... Acceptance: GIVEN critical vuln, WHEN clicked, THEN highlight + panel opens.",High,security-ux,E2
+S10,Story,SL-10: GitHub OAuth signup,"As a user, I want to sign up with GitHub... Acceptance: GIVEN click 'Sign up with GitHub', WHEN authorize, THEN logged in.",High,auth,E3
+S11,Story,SL-11: Onboarding wizard,"As a first-time user, I want guided onboarding... Acceptance: GIVEN land on dashboard, WHEN follow wizard, THEN first analysis works.",Medium,onboarding,E3
+S12,Story,SL-12: Terraform IaC,"As DevOps, I want Terraform infra-as-code... Acceptance: GIVEN creds, WHEN 'terraform apply', THEN full infra provisions.",High,infra,E4
+S13,Story,SL-13: CI/CD pipeline,"As a developer, I want automated CI/CD... Acceptance: GIVEN merge to main, WHEN workflow completes, THEN staging deploys no downtime.",High,cicd,E4

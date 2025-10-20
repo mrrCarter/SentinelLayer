@@ -1,0 +1,9 @@
+**/*.map
+**/*.ts
+**/.vscode-test/**
+**/test/**
+node_modules/**
+!node_modules/vscode-languageclient/**
+out/test/**
+.sentinellayer/trace/**
+

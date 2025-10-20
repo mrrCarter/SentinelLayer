@@ -1,0 +1,122 @@
+{
+  "name": "sentinellayer-observer",
+  "displayName": "SentinelLayer Observer",
+  "version": "0.1.0",
+  "description": "VS Code extension to observe context and compute deterministic COR v0 scores for assistant-origin edits.",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./out/extension.js",
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "sentinellayer.observeNow",
+        "title": "Sentinellellayer: Observe Now"
+      },
+      {
+        "command": "sentinellayer.showCorCard",
+        "title": "Sentinellayer: Show COR Card (Picker)"
+      },
+      {
+        "command": "sentinellayer.showLatestCorCard",
+        "title": "Sentinellayer: Show Latest COR Card (Instant)"
+      }
+    ],
+    "configuration": {
+      "title": "Sentinellayer Observer",
+      "properties": {
+        "sentinellayer.tokenBackend": {
+          "type": "string",
+          "enum": ["openai", "anthropic"],
+          "default": "openai",
+          "description": "Which tokenizer backend to use for token estimates: openai (js-tiktoken) or anthropic."
+        },
+        "sentinellayer.includeGit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include Git context (current branch and staged diff) in snapshots."
+        },
+        "sentinellayer.includeTerminal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include recent Terminal commands in snapshots."
+        },
+        "sentinellayer.terminalHistoryLimit": {
+          "type": "number",
+          "default": 20,
+          "description": "Maximum number of recent terminal commands to capture in the snapshot history."
+        },
+        "sentinellayer.autoObserveOnAssistantEdit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically capture a snapshot and compute COR when an assistant-like edit is detected."
+        },
+        "sentinellayer.autoObserveDebounceMs": {
+          "type": "number",
+          "default": 3000,
+          "description": "Minimum interval (ms) between auto snapshots for the same document."
+        },
+        "sentinellayer.statusBarPersistLastCor": {
+          "type": "boolean",
+          "default": true,
+          "description": "If true, keep the last COR score visible in the status bar; if false, revert to 'Sentinellayer' after showing."
+        },
+        "sentinellayer.includeChat": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include recent AI chat messages as a 'chat' source in snapshots (best-effort)."
+        },
+        "sentinellayer.chatProvider": {
+          "type": "string",
+          "enum": ["copilot", "none"],
+          "default": "copilot",
+          "description": "Which chat provider to use for best-effort capture."
+        },
+        "sentinellayer.chatHistoryLimit": {
+          "type": "number",
+          "default": 50,
+          "description": "Maximum number of chat messages to capture."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild ./src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "watch": "npm run build -- --watch",
+    "compile": "tsc -p ./",
+    "lint": "eslint --ext .ts src",
+    "test": "npm run compile && mocha \"test/unit/**/*.js\"",
+    "report:list": "node ./tools/cli/report.js list",
+    "report:show": "node ./tools/cli/report.js show --id=$EVENT_ID",
+    "report:summary": "node ./tools/cli/report.js summary",
+    "report:export": "node ./tools/cli/report.js export-md --out=cor-summary.md",
+    "report:export-csv": "node ./tools/cli/report.js export-csv --out=cor-events.csv",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.2",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.7.2",
+    "@types/vscode": "^1.105.0",
+    "@typescript-eslint/eslint-plugin": "^8.46.1",
+    "@typescript-eslint/parser": "^8.46.1",
+    "@vscode/test-electron": "^2.5.2",
+    "chai": "^6.2.0",
+    "esbuild": "^0.25.11",
+    "eslint": "^9.37.0",
+    "mocha": "^11.7.4",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@anthropic-ai/tokenizer": "^0.0.4",
+    "js-tiktoken": "^1.0.21",
+    "zod": "^4.1.12"
+  }
+}
