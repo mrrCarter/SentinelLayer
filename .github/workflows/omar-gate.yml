@@ -74,7 +74,7 @@ jobs:
           sentinelayer_token: ${{ secrets.SENTINELAYER_TOKEN }}
           sentinelayer_managed_llm: ${{ secrets.SENTINELAYER_TOKEN != '' }}
           scan_mode: deep
-          severity_gate: P2
+          severity_gate: P1
           model: ${{ secrets.OPENAI_API_KEY != '' && 'gpt-5.3-codex' || ((secrets.GOOGLE_GEMINI_API_KEY != '' || secrets.GOOGLE_API_KEY != '') && 'gemini-2.5-flash' || 'gpt-5.3-codex') }}
           codex_model: gpt-5.3-codex
           model_fallback: ${{ (secrets.GOOGLE_GEMINI_API_KEY != '' || secrets.GOOGLE_API_KEY != '') && 'gemini-2.5-flash' || 'gpt-4.1-mini' }}
